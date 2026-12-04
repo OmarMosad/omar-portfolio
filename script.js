@@ -49,7 +49,7 @@ const PROJECTS = [
   { name: 'Panda Store', type: { en: 'Platform · Telegram Stars Store', ar: 'منصة · متجر نجوم تيليجرام' },
     desc: { en: 'A full e-commerce ecosystem on Telegram: a Stars store, a digital-products store, Mini App, payment verification and voting apps — with OxaPay, Binance Pay, USDT, TON, Vodafone Cash and Stars payments, all running on my own servers.', ar: 'منظومة تجارة كاملة على تيليجرام: متجر نجوم، ومتجر منتجات رقمية، وميني آب، وتحقق من المدفوعات وتطبيقات تصويت — بمدفوعات OxaPay وBinance Pay وUSDT وTON وفودافون كاش والنجوم، وكلها شغالة على سيرفراتي.' },
     tags: ['Node.js', 'PostgreSQL', 'Telegram API', 'TON'], img: 'assets/work-pandastore.webp',
-    links: [['Pandastore.store', 'https://Pandastore.store'], ['Product', 'https://Product.Pandastore.store'], ['Mini App', 'https://MiniApp.Pandastore.store']] },
+    links: [['Pandastore.app', 'https://Pandastore.app'], ['Product', 'https://Pandastore.app'], ['Mini App', 'https://MiniApp.Pandastore.app']] },
   { name: 'Halfa Antiqe', type: { en: 'Client Website · Clothing Brand', ar: 'موقع عميل · براند ملابس' },
     desc: { en: 'A complete online store for an Egyptian clothing brand — catalogue, offers and a shopping experience tuned for phones.', ar: 'متجر إلكتروني كامل لبراند ملابس مصري — كتالوج وعروض وتجربة شراء متظبطة على الموبايل.' },
     tags: ['E-commerce', 'Web', 'Branding'], img: 'assets/work-halfa.webp',
