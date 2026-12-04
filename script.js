@@ -76,7 +76,7 @@ const PROJECTS = [
 ];
 
 const BOTS = [
-  ['@PandaStores_bot', '🤖', { en: 'The main Panda Store bot — shop, balance, orders', ar: 'بوت متجر باندا الرئيسي — شراء ورصيد وطلبات' }],
+  ['@PandaStoreApp', '🤖', { en: 'The main Panda Store bot — shop, balance, orders', ar: 'بوت متجر باندا الرئيسي — شراء ورصيد وطلبات' }],
   ['@PandaCall_Bot', '📞', { en: 'Smart contact bot with AI replies, topics & 13 languages', ar: 'بوت تواصل ذكي — ردود AI وتوبيكس و13 لغة' }],
   ['@QuranByPandaBot', '📖', { en: 'Quran bot + Mini App — read, listen, daily wird', ar: 'بوت قرآن + ميني آب — قراءة واستماع وورد يومي' }],
   ['@Panda_StarsBot', '⭐', { en: 'Telegram Stars services', ar: 'خدمات نجوم تيليجرام' }],
@@ -101,11 +101,11 @@ const SERVICES = [
 
 const SOCIALS = [
   ['GitHub', 'https://github.com/OmarMosad', 'github'], ['Upwork', 'https://www.upwork.com/freelancers/~012ec916e413d3909f', 'briefcase'],
-  ['Telegram', 'https://t.me/OmarPanda', 'telegram'], ['Channel', 'https://t.me/PandaStore_org', 'telegram'],
+  ['Telegram', 'https://t.me/OmarPanda', 'telegram'], ['Channel', 'https://t.me/PandaStoreChannel', 'telegram'],
   ['Instagram', 'https://www.instagram.com/omar_shehata_1', 'instagram'], ['TikTok', 'https://www.tiktok.com/@omar_m.shehata', 'tiktok'],
   ['Facebook', 'https://www.facebook.com/share/1ALaM4t1YJ/', 'facebook'], ['Discord', 'https://discord.com/users/omar_shehata_1', 'discord'],
 ];
-const BOT_AVA = new Set(['PandaStores_bot', 'PandaCall_Bot', 'QuranByPandaBot', 'Panda_StarsBot', 'PandaGiveawaysBot', 'Roulette_Panda_Bot', 'Panda_votes_bot', 'PandaStoreApiBot', 'Ton_PricesBot', 'Arab_ton_bot', 'ArbTonAKbot']);
+const BOT_AVA = new Set(['PandaStoreApp', 'PandaCall_Bot', 'QuranByPandaBot', 'Panda_StarsBot', 'PandaGiveawaysBot', 'Roulette_Panda_Bot', 'Panda_votes_bot', 'PandaStoreApiBot', 'Ton_PricesBot', 'Arab_ton_bot', 'ArbTonAKbot']);
 
 const ROTATOR = {
   en: ['Telegram bots', 'online stores', 'Mini Apps', 'REST APIs', 'TON payments', 'full platforms'],
