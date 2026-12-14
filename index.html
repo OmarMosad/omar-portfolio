@@ -9,6 +9,10 @@
 <meta property="og:description" content="I build complete products and run them in production: web, Telegram bots, payments, APIs. Flagship: Panda Store (pandastore.app).">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/panda-store-logo.png">
+<!-- Icons: Lucide (ISC License, lucide.dev) for UI icons — download,
+     arrow-up-right, mail, chevron-right, arrow-up; Simple Icons
+     (CC0 1.0, simpleicons.org) for brand icons — Telegram, WhatsApp,
+     GitHub. Official library paths inlined; no hand-drawn SVG. -->
 <style>
 /* ============================================================
    Omar Shehata — professional portfolio (v2, light)
@@ -305,6 +309,37 @@ h1 .thin{color:var(--muted-foreground);font-weight:650}
   background:var(--secondary);color:var(--text-2);
   font-size:var(--text-xs);font-weight:600;border-radius:999px;padding:8px 12px;
 }
+.project .links{margin-top:14px;font-size:var(--text-sm)}
+.project .links a{color:var(--primary);font-weight:600}
+@media(hover:hover){.project .links a:hover{text-decoration:underline;text-underline-offset:3px}}
+
+/* Project groups: subhead + count, hairline rhythm */
+.group[hidden]{display:none}
+.group + .group{margin-top:48px}
+.group-head{
+  display:flex;align-items:baseline;gap:12px;margin-bottom:20px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+.group-head h3{font-size:var(--text-xl);font-weight:700;letter-spacing:-.015em}
+.group-head .count{font-size:var(--text-sm);color:var(--muted-foreground);font-weight:550}
+.group-head .note{margin-inline-start:auto;font-size:var(--text-sm);color:var(--muted-foreground);text-align:end}
+@media(max-width:560px){.group-head .note{display:none}}
+
+/* Systems: compact rows inside one card, hairline separated */
+.sys-card{padding:8px 28px}
+@media(max-width:720px){.sys-card{padding:8px 20px}}
+.sys-row{
+  display:grid;grid-template-columns:260px 1fr;gap:8px 32px;
+  padding:18px 0;border-top:1px solid var(--border);align-items:start;
+}
+.sys-row:first-child{border-top:none}
+.sys-row h4{font-size:var(--text-lg);font-weight:650;letter-spacing:-.01em}
+.sys-row h4 .links{display:block;margin-top:4px;font-size:var(--text-sm);font-weight:600}
+.sys-row h4 .links a{color:var(--primary)}
+@media(hover:hover){.sys-row h4 .links a:hover{text-decoration:underline;text-underline-offset:3px}}
+.sys-row p{color:var(--text-2);font-size:var(--text-sm);line-height:1.6}
+.sys-row .chips{margin-top:10px}
+@media(max-width:720px){.sys-row{grid-template-columns:1fr}}
 
 /* Skills: grouped rows, hairline separated */
 .skill-row{
@@ -427,17 +462,17 @@ footer a{font-weight:600;color:var(--text-2)}
     <div class="hero-ctas">
       <a class="btn btn-primary btn-lg" href="#panda-store">View the case study</a>
       <a class="btn btn-outline btn-lg" href="Omar-Shehata-CV.pdf" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         Download CV
       </a>
       <a class="hero-link" href="https://github.com/OmarMosad" target="_blank" rel="noopener">github.com/OmarMosad
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
     </div>
 
     <div class="proof tabular" aria-label="Proof points">
       <div><p class="num">13</p><p class="cap">languages in production on one storefront</p></div>
-      <div><p class="num">6</p><p class="cap">payment methods, automated fulfilment &amp; refunds</p></div>
+      <div><p class="num">10+</p><p class="cap">Telegram bots built and shipped — store, AI support, rewards, client work</p></div>
       <div><p class="num">3</p><p class="cap">surfaces, one backend — web, bot &amp; Mini App, Android app</p></div>
       <div><p class="num">1,560</p><p class="cap">GitHub contributions in the last year</p></div>
     </div>
@@ -498,44 +533,227 @@ footer a{font-weight:600;color:var(--text-2)}
 
   <!-- Projects -->
   <section id="projects" class="reveal">
-    <div class="section-head"><span class="section-num">03</span><span class="section-label">Other projects</span><span class="section-rule"></span></div>
+    <div class="section-head"><span class="section-num">03</span><span class="section-label">Projects &amp; systems</span><span class="section-rule"></span></div>
+    <p class="body" style="margin-bottom:28px">Everything below is built and shipped — production systems with real users, client deliveries, and personal products. Client work is anonymized where the client hasn't approved naming.</p>
 
     <div class="segmented" role="tablist" aria-label="Filter projects" id="projectFilter">
       <span class="pill" aria-hidden="true"></span>
       <button role="tab" aria-selected="true" data-filter="all">All</button>
-      <button role="tab" aria-selected="false" data-filter="platform">Platforms</button>
-      <button role="tab" aria-selected="false" data-filter="bot">Bots &amp; AI</button>
-      <button role="tab" aria-selected="false" data-filter="client">Client work</button>
+      <button role="tab" aria-selected="false" data-filter="bots">Bots</button>
+      <button role="tab" aria-selected="false" data-filter="apps">Apps</button>
+      <button role="tab" aria-selected="false" data-filter="systems">Systems</button>
     </div>
 
-    <div class="projects" id="projectGrid">
-      <article class="card project press" data-kind="bot">
+    <!-- Telegram bots -->
+    <div class="group" data-group="bots">
+      <div class="group-head"><h3>Telegram Bots</h3><span class="count">13 shipped</span><span class="note">Store, AI support, rewards &amp; client bots</span></div>
+      <div class="projects">
+      <article class="card project press">
+        <p class="kind">Telegram · Storefront</p>
+        <h3>Panda Store Bot</h3>
+        <p>Full storefront inside Telegram — catalog, cart, balance top-ups, instant delivery, referral commissions, 13 languages, premium-emoji article posts, and an entity-preserving broadcast system.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Bot API</span><span class="chip">Mini App</span></div>
+        <p class="links"><a href="https://t.me/PandaStoreApp" target="_blank" rel="noopener">@PandaStoreApp</a></p>
+      </article>
+
+      <article class="card project press">
         <p class="kind">Telegram · AI support</p>
         <h3>PandaCall — AI customer support</h3>
-        <p>A Telegram support bot whose AI assistant answers customers from live catalog data — prices, availability, and order status are read from the real system, never guessed. Money-related or uncertain cases escalate to a human automatically, with owner oversight and per-user controls.</p>
-        <div class="chips"><span class="chip">Telegram Bot API</span><span class="chip">LLM integration</span><span class="chip">Live catalog APIs</span></div>
+        <p>Support inbox with an AI agent answering from live catalog data — prices, availability, and order status read from the real system, never guessed. Forum topic per customer, delegated-admin shared inbox, Business-mode replies; money or uncertain cases escalate to a human.</p>
+        <div class="chips"><span class="chip">tgcloud</span><span class="chip">LLM integration</span><span class="chip">Live order lookup</span><span class="chip">Guardrails</span></div>
+        <p class="links"><a href="https://t.me/PandaCall_Bot" target="_blank" rel="noopener">@PandaCall_Bot</a></p>
       </article>
 
-      <article class="card project press" data-kind="platform">
+      <article class="card project press">
         <p class="kind">Telegram · Rewards platform</p>
         <h3>Panda Giveaway</h3>
-        <p>A giveaway and rewards platform with referral commissions, a store-membership verification gate, ad-reward integration, and manual-approval withdrawals with fraud controls.</p>
-        <div class="chips"><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Telegram Bot API</span></div>
+        <p>Rewards platform gated on verified store membership — tasks, ads, referrals with permanent commission, GRAM and Vodafone Cash withdrawals with manual approval, public proof channel, and anti-multi-account protections.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Mini App</span><span class="chip">AdsGram</span></div>
+        <p class="links"><a href="https://t.me/PandaGiveawaysBot" target="_blank" rel="noopener">@PandaGiveawaysBot</a></p>
       </article>
 
-      <article class="card project press" data-kind="client">
-        <p class="kind">Freelance · Delivery</p>
-        <h3>Client Telegram bots &amp; web projects</h3>
-        <p>Freelance delivery of client Telegram bots and web systems — store bots, referral systems, and admin tooling — including security audits of existing client bots and written handover documentation.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Telegram Bot API</span></div>
+      <article class="card project press">
+        <p class="kind">Telegram · Stars &amp; Premium</p>
+        <h3>Stars &amp; Premium storefront</h3>
+        <p>Dedicated site and bot flow selling Telegram Stars and Premium — balance payment, automatic delivery via Fragment, auto-refund and owner alerting on every paid-but-undelivered path.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Fragment / TON</span><span class="chip">7-language site</span></div>
+        <p class="links"><a href="https://stars.pandastore.app" target="_blank" rel="noopener">stars.pandastore.app</a></p>
       </article>
 
-      <article class="card project press" data-kind="client">
+      <article class="card project press">
+        <p class="kind">Telegram · Quran</p>
+        <h3>QuranByPandaBot</h3>
+        <p>Quran reading bot with Mini App — 114-surah index, segmented search, server-side last-read position, and daily wird reminders. Iterated over multiple releases.</p>
+        <div class="chips"><span class="chip">tgcloud</span><span class="chip">Mini App</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Telegram · Prices</p>
+        <h3>TON Prices Bot</h3>
+        <p>Bot and channel publishing live TON / GRAM prices from price APIs.</p>
+        <div class="chips"><span class="chip">tgcloud</span><span class="chip">Price APIs</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Telegram · Downloads</p>
+        <h3>PandaSocialBot</h3>
+        <p>Social-media download bot with a Mini App interface.</p>
+        <div class="chips"><span class="chip">tgcloud</span><span class="chip">Mini App</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Telegram · Private tool</p>
+        <h3>Account Inventory Manager</h3>
+        <p>Private admin-only inventory bot — inline-keyboard CRUD, search, filters, pagination, statistics, with a strict allowlist checked on every action.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Bot API</span><span class="chip">SQL + tests</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Client work · Security audit</p>
+        <h3>Store-bot factory launch audit</h3>
+        <p>Security audit and launch support for a client's store-bot factory product.</p>
+        <div class="chips"><span class="chip">Security audit</span><span class="chip">Telegram bots</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Client work · Inventory</p>
+        <h3>Client inventory bot</h3>
+        <p>Product-inventory Telegram bot delivered to spec for a paying client.</p>
+        <div class="chips"><span class="chip">Telegram Bot API</span><span class="chip">CRUD</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Client work · Referral rewards</p>
+        <h3>Referral rewards bot</h3>
+        <p>Referral tracking, ads tasks, admin panel, and a broadcast system that delivered 17,898 messages in a single send — handed over fully to the client community.</p>
+        <div class="chips"><span class="chip">Referrals</span><span class="chip">Broadcasts</span><span class="chip">Admin panel</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Client work · Telecom automation</p>
+        <h3>Telecom family-plan transfer bot</h3>
+        <p>Automation for transferring data allowances between family lines, with strict compliance gates — non-compliant jobs are rejected with the reason and fix steps; customer plans are never changed.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Automation</span><span class="chip">Compliance gates</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Client work · Crypto community</p>
+        <h3>Crypto community platform</h3>
+        <p>Backend and Mini App frontend for a crypto community — isolated container, SQLite, price snapshots, service-worker caching, 5-second in-place price updates.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">SQLite</span><span class="chip">Mini App</span></div>
+      </article>
+      </div>
+    </div>
+
+    <!-- Apps -->
+    <div class="group" data-group="apps">
+      <div class="group-head"><h3>Apps</h3><span class="count">6 built</span><span class="note">Flutter, Android &amp; simulation</span></div>
+      <div class="projects">
+      <article class="card project press">
+        <p class="kind">Flutter · Android</p>
+        <h3>Panda Store Android app</h3>
+        <p>The full store in an app — 15 languages, all website payment methods, Google Sign-In, delta patcher for small updates, push and deep links, liquid-glass navigation with a real refraction shader. Signed releases, zero secrets in the app.</p>
+        <div class="chips"><span class="chip">Flutter / Dart</span><span class="chip">Firebase</span><span class="chip">REST API</span></div>
+        <p class="links"><a href="https://download.pandastore.app" target="_blank" rel="noopener">download.pandastore.app</a></p>
+      </article>
+
+      <article class="card project press">
         <p class="kind">Android · Private client</p>
-        <h3>Business operations app</h3>
-        <p>A lightweight Android app for a packaging business: price quotes, customer balances, and real-time sync between devices, designed to stay fast on low-end phones.</p>
-        <div class="chips"><span class="chip">Flutter</span><span class="chip">Real-time sync</span></div>
+        <h3>Android invoicing app</h3>
+        <p>Very light invoicing and balance app for a small business — customer balances, notes, real-time sync service. Shipped v1.0.29 and in daily use, designed to stay fast on low-end phones.</p>
+        <div class="chips"><span class="chip">Android / Kotlin</span><span class="chip">Real-time sync</span></div>
       </article>
+
+      <article class="card project press">
+        <p class="kind">Android · Personal</p>
+        <h3>Glass Azan — prayer app</h3>
+        <p>Fully offline prayer-times app with liquid-glass home-screen widgets, adhans, and wudu reminders. No internet permission; custom baked-glass optics engine renders rim refraction per widget.</p>
+        <div class="chips"><span class="chip">Android</span><span class="chip">RemoteViews</span><span class="chip">Glass optics</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Flutter · Graduation project</p>
+        <h3>Lumi &amp; Milo</h3>
+        <p>University graduation app (PC401) rebuilt pixel-exact from the Figma design — zero-deviation implementation, page by page.</p>
+        <div class="chips"><span class="chip">Flutter</span><span class="chip">Figma-to-code</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Simulation · Physics</p>
+        <h3>Offline billiards physics simulator</h3>
+        <p>Standalone simulator — drag aiming, predicted trajectory and ghost positions, spin — with prediction running the identical physics as the executed shot.</p>
+        <div class="chips"><span class="chip">HTML / JS</span><span class="chip">Physics</span><span class="chip">Arabic RTL</span></div>
+      </article>
+
+      <article class="card project press">
+        <p class="kind">Desktop · Java</p>
+        <h3>Student Management System</h3>
+        <p>Desktop student-management application built with Java and NetBeans.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Desktop</span></div>
+      </article>
+      </div>
+    </div>
+
+    <!-- Platforms & systems -->
+    <div class="group" data-group="systems">
+      <div class="group-head"><h3>Platforms &amp; Systems</h3><span class="count">11 systems</span><span class="note">The infrastructure behind the products</span></div>
+      <div class="card sys-card">
+        <div class="sys-row">
+          <div><h4>Supplier portal &amp; system</h4></div>
+          <div><p>Suppliers manage stock within granted permissions; earnings accrue on acceptance at the live agreement price; admin can adjust, hold, or reverse; manual Binance BEP20 payouts with recorded hashes. Its design language is the reference for all my frontends.</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Web portal</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Admin system</h4></div>
+          <div><p>Full store administration — orders, deposits, customers, products, staff with daily limits and ten per-area capabilities, payment master toggle, broadcasts, audit trails.</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">RBAC</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Developer / Reseller API<span class="links"><a href="https://api.pandastore.app/reseller-api/v1" target="_blank" rel="noopener">api.pandastore.app</a></span></h4></div>
+          <div><p>Public reseller API — hashed keys shown once, per-product API pricing, orders through the same fulfilment pipeline, Swagger docs in the user's language.</p>
+          <div class="chips"><span class="chip">REST API</span><span class="chip">API keys</span><span class="chip">Swagger</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Payments infrastructure</h4></div>
+          <div><p>Multi-gateway checkout with fees passed through so the store nets exact amounts; Vodafone Cash SMS matching; TON deposit auto-completion; idempotent balance deduction; auto-refund and owner alert on delivery failure. Every paid order delivers, auto-refunds, or alerts with a safe retry path.</p>
+          <div class="chips"><span class="chip">OxaPay</span><span class="chip">Binance Pay</span><span class="chip">USDT / TON</span><span class="chip">Vodafone Cash</span><span class="chip">Stars</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Referral &amp; commission system</h4></div>
+          <div><p>Commission on store profit for new referrals, a gated 15% partner tier activated personally, and a ready-to-forward promoter post with the personal link auto-inserted and premium emoji preserved — live across bot, 13-language website, and support AI.</p>
+          <div class="chips"><span class="chip">Commissions</span><span class="chip">13 languages</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>SEO / GEO machine-readable layer</h4></div>
+          <div><p>Catalog regenerated every 6 hours into per-language llms.txt, products.json, RSS, hreflang sitemaps, JSON-LD merchant data, and 130 blog articles × 13 languages — so search engines and AI systems read live prices and stock truthfully. PageSpeed 94 mobile / 98 desktop.</p>
+          <div class="chips"><span class="chip">JSON-LD</span><span class="chip">llms.txt</span><span class="chip">Sitemaps</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Security audit &amp; hardening</h4></div>
+          <div><p>Self-audit against web cache poisoning, resource enumeration, HTTP request smuggling, and IDOR — 482 routes inventoried, owner-scoped queries verified with two test accounts, fixes deployed and live-retested. No exploitable finding in the four classes.</p>
+          <div class="chips"><span class="chip">IDOR</span><span class="chip">Cache poisoning</span><span class="chip">Smuggling</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Broadcast system</h4></div>
+          <div><p>Entity-preserving message fan-out — premium emoji and formatting survive exactly — with parallel send, flood discipline, fallback ladder, and a progress message with a working stop button. ~100 users/sec across bots.</p>
+          <div class="chips"><span class="chip">Telegram entities</span><span class="chip">Semaphore fan-out</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>E-commerce site — private client</h4></div>
+          <div><p>Full storefront, backend, and payments for a retail client; diagnosed and fixed a boot-hang white-screen with timeouts and instant shell rendering.</p>
+          <div class="chips"><span class="chip">E-commerce</span><span class="chip">Payments</span><span class="chip">Performance fix</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>Love-story website — private commission</h4></div>
+          <div><p>Arabic storytelling site built from a couple's photos and timeline, from first meeting to engagement.</p>
+          <div class="chips"><span class="chip">Arabic RTL</span><span class="chip">Storytelling</span></div></div>
+        </div>
+        <div class="sys-row">
+          <div><h4>This portfolio</h4></div>
+          <div><p>Hand-authored static site — light theme, portal design tokens, liquid-glass floating layer, official Lucide and Simple Icons iconography.</p>
+          <div class="chips"><span class="chip">HTML / CSS</span><span class="chip">Design tokens</span></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -601,7 +819,7 @@ footer a{font-weight:600;color:var(--text-2)}
         <div>
           <h3>Freelance Developer</h3>
           <p class="org">Client Telegram bots &amp; web projects</p>
-          <p>Store bots, referral/wheel systems, and admin tooling for clients — including security audits of existing bots and handover documentation.</p>
+          <p>Store bots, referral systems, and admin tooling for clients — including security audits of existing bots and handover documentation.</p>
         </div>
       </div>
     </div>
@@ -644,24 +862,24 @@ footer a{font-weight:600;color:var(--text-2)}
 
       <div class="contact-rows">
         <a class="contact-row" href="mailto:nafesashehat@gmail.com">
-          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
           <span class="txt"><span class="label">Email</span><br><span class="sub">nafesashehat@gmail.com</span></span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
         <a class="contact-row" href="https://t.me/OmarPanda" target="_blank" rel="noopener">
-          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3.5-4.5L20 19z"/><path d="M9 13l12-9"/></svg></span>
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></span>
           <span class="txt"><span class="label">Telegram</span><br><span class="sub">@OmarPanda — fastest reply</span></span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
         <a class="contact-row" href="https://wa.me/201099174529" target="_blank" rel="noopener">
-          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-16.6 4.2L3 21l4.9-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2-3 1.8C10.5 15.6 8.4 13.5 7.7 9c-.2-1.5.3-2.7 1.8-3l1 2.5z"/></svg></span>
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span>
           <span class="txt"><span class="label">WhatsApp</span><br><span class="sub">wa.me/201099174529</span></span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
         <a class="contact-row" href="https://github.com/OmarMosad" target="_blank" rel="noopener">
-          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-6-2.5"/><path d="M15 21v-3.5c0-.8.3-1.4.8-1.9C19 15.2 21 13 21 9.7c0-1.5-.5-2.7-1.4-3.7.2-.5.6-2-.1-4 0 0-1.2-.4-3.8 1.4a13 13 0 0 0-6.4 0C6.7 1.6 5.5 2 5.5 2c-.7 2-.3 3.5-.1 4C4.5 7 4 8.2 4 9.7c0 3.3 2 5.5 5.2 5.9-.5.5-.8 1.1-.8 1.9V21"/></svg></span>
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
           <span class="txt"><span class="label">GitHub</span><br><span class="sub">github.com/OmarMosad · 1,560 contributions in the last year</span></span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
       </div>
 
@@ -681,7 +899,7 @@ footer a{font-weight:600;color:var(--text-2)}
 
 <!-- Back-to-top: portal §6 glass circle, start edge -->
 <button class="to-top glass" id="toTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
 </button>
 
 <script>
@@ -692,15 +910,15 @@ footer a{font-weight:600;color:var(--text-2)}
   var seg = document.getElementById('projectFilter');
   var pill = seg.querySelector('.pill');
   var tabs = Array.prototype.slice.call(seg.querySelectorAll('button'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#projectGrid .project'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('#projects .group'));
   tabs.forEach(function(tab, i){
     tab.addEventListener('click', function(){
       tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
       tab.setAttribute('aria-selected','true');
       pill.style.transform = 'translateX(' + (i * 100) + '%)';
       var f = tab.getAttribute('data-filter');
-      cards.forEach(function(card){
-        card.hidden = !(f === 'all' || card.getAttribute('data-kind') === f);
+      groups.forEach(function(group){
+        group.hidden = !(f === 'all' || group.getAttribute('data-group') === f);
       });
     });
   });
