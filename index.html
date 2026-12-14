@@ -1,207 +1,742 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Omar Shehata — Full-Stack Web & Telegram Developer</title>
-<meta name="description" content="Omar Shehata (Omar Mosad) — Full-Stack Web & Telegram Developer. Web3, APIs & Backends. Creator of the Panda Store ecosystem: live stores, Telegram bots and Mini Apps.">
-<meta property="og:title" content="Omar Shehata — Developer Portfolio">
-<meta property="og:description" content="Full-Stack Web & Telegram Developer — Web3, APIs & Backends. Stores, bots and platforms people actually use.">
-<meta property="og:image" content="assets/omar-photo.jpg">
-<link rel="icon" href="assets/char-front.png">
-<link rel="stylesheet" href="style.css?v=20261206a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omar Shehata — Full-Stack Web &amp; Telegram Developer</title>
+<meta name="description" content="Full-stack web and Telegram developer from Egypt. I build and operate complete products in production — Panda Store, a 13-language e-commerce platform with Telegram bot, mobile app, and six payment methods.">
+<meta property="og:title" content="Omar Shehata — Full-Stack Web &amp; Telegram Developer">
+<meta property="og:description" content="I build complete products and run them in production: web, Telegram bots, payments, APIs. Flagship: Panda Store (pandastore.app).">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/panda-store-logo.png">
+<style>
+/* ============================================================
+   Omar Shehata — professional portfolio (v2, light)
+   Built on the Portal UI system (portal-ui skill) + Liquid Glass
+   craft rules. Token roles follow css-components-spec §0, mapped
+   to a light theme per skill rule (b): same roles, own values,
+   contrast measured numerically.
+   Palette is deliberately small: near-white, ink, grays, one blue.
+   ============================================================ */
+:root{
+  /* §0 token roles, light values */
+  --background:#FAFAFA;          /* page */
+  --surface:#FFFFFF;             /* cards / sheet panel */
+  --secondary:#F1F1EF;           /* chips, wells (portal --secondary role) */
+  --foreground:#141414;          /* ink (portal --background value, inverted role) */
+  --text-2:#55555A;              /* body secondary — 7.10:1 on bg */
+  --muted-foreground:#6D6D71;    /* portal token verbatim — 4.94:1 on bg */
+  --primary:#0B6FD6;             /* Panda blue, deepened from portal #1689FF
+                                    (3.32:1 on light = fail) to 4.72:1 on bg,
+                                    white-on-primary 4.93:1 */
+  --primary-foreground:#FFFFFF;
+  --border:#E3E3DF;              /* hairline */
+  --border-strong:#D4D4CE;
+
+  /* §0 radius scale */
+  --radius-2sm:10px; --radius-sm:12px; --radius-md:16px;
+  --radius-lg:20px;  --radius-xl:24px; --radius-2xl:26px; --radius-3xl:28px;
+
+  /* §0 type scale */
+  --text-xs:13px; --text-sm:14px; --text-base:16px; --text-lg:17px;
+  --text-xl:24px; --text-2xl:32px;
+
+  /* §0 motion */
+  --motion-fast:.15s; --motion-base:.3s; --motion-sheet:.5s;
+  --ease-standard:cubic-bezier(.4,0,.2,1);
+  --ease-enter:cubic-bezier(.22,1,.36,1);
+  --ease-sheet:cubic-bezier(.32,.72,0,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --content-max:1080px;
+  --page-pad:16px;               /* §2.2 page side padding */
+
+  /* Liquid glass, light-theme values (see .glass below) */
+  --glass-tint:rgba(255,255,255,.45); /* finishing layer only, <50% budget;
+                                        white tint so glass reads luminous over
+                                        a light backdrop, never grey plastic */
+  --glass-shadow:
+    0 0 0 1px rgba(20,20,20,.08),                    /* darkened line outside rim */
+    inset 1.8px 3px 0 -2px rgba(255,255,255,.85),    /* specular crest, light side */
+    inset 2px 2px 0 -2px rgba(255,255,255,.65),
+    inset -2px -2px 2px -2px rgba(255,255,255,.45),
+    inset -1.8px -3px 0 -2px rgba(20,20,20,.14),    /* shadow-side inner band */
+    inset -1px -1px 2px -1px rgba(20,20,20,.10),
+    0 4px 24px rgba(20,20,20,.10);                   /* outer: black .10, blur 24, y 4 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--background);color:var(--foreground);
+  font-family:var(--font-sans);font-size:var(--text-base);line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent; /* §7 law: no blue tap flash */
+}
+::selection{background:var(--primary);color:var(--primary-foreground)}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--content-max);margin:0 auto;padding-inline:var(--page-pad)}
+@media(min-width:720px){:root{--page-pad:32px}}
+.tabular{font-variant-numeric:tabular-nums}
+
+/* ---------- Liquid glass: floating layer ONLY ----------
+   Portal §5.1 recipe (translucent tint + blur(8px) saturate(140%)
+   + shared glass shadow), judged by the liquid_glass checklist:
+   tint is a finishing layer (black .08), frost = 0 (no interior
+   wash beyond the recipe), specular rim is directional (bright
+   top-left, dark bottom-right — never a uniform border), outer
+   shadow black .10 / blur 24 / offset 4, saturation lift 1.4x.
+   Used ONLY on: sticky header pill, back-to-top. Never glass on
+   glass; every in-flow surface below is paint. */
+.glass{
+  background-color:var(--glass-tint);
+  backdrop-filter:blur(8px) saturate(140%);
+  -webkit-backdrop-filter:blur(8px) saturate(140%);
+  box-shadow:var(--glass-shadow);
+  border:none;
+}
+@supports not (backdrop-filter:blur(1px)){
+  .glass{background-color:rgba(250,250,250,.92)}
+}
+
+/* ---------- Header: floating glass pill over §1.5 fade ----------
+   The bar zone carries the §1.5 toolbar gradient (opaque 60%,
+   then .8/.3/0) so content dissolves under it; the pill itself
+   is the one glass treatment. */
+.header-zone{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  padding:12px var(--page-pad) 28px;
+  background:linear-gradient(180deg,var(--background) 0%,var(--background) 55%,
+    rgba(250,250,250,.8) 72%,rgba(250,250,250,.3) 90%,rgba(250,250,250,0) 100%);
+  pointer-events:none;
+}
+.header-pill{
+  pointer-events:auto;
+  max-width:var(--content-max);margin:0 auto;
+  display:flex;align-items:center;gap:12px;
+  padding:8px 8px 8px 20px;border-radius:999px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:var(--text-lg);letter-spacing:-.01em;white-space:nowrap}
+.brand .ar{color:var(--muted-foreground);font-weight:500;font-size:var(--text-sm)}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{
+  padding:8px 14px;border-radius:999px;font-size:var(--text-sm);font-weight:550;
+  color:var(--text-2);transition:color var(--motion-fast) var(--ease-standard),
+  background-color var(--motion-fast) var(--ease-standard);
+}
+@media(hover:hover){.nav a:hover{color:var(--foreground);background:rgba(20,20,20,.05)}}
+.header-cta{margin-inline-start:4px}
+@media(max-width:760px){.nav{display:none}.brand .ar{display:none}.header-cta{margin-inline-start:auto}}
+@media(max-width:560px){.eyebrow{font-size:var(--text-xs);padding:7px 12px}}
+
+/* ---------- Buttons: portal §3.1 shared Button ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  white-space:nowrap;border-radius:999px;font-weight:600;cursor:pointer;
+  user-select:none;border:1px solid transparent;
+  transition:background-color var(--motion-fast) var(--ease-standard),
+             color var(--motion-fast) var(--ease-standard),
+             transform var(--motion-fast) var(--ease-standard),
+             opacity var(--motion-fast) var(--ease-standard);
+}
+.btn svg{width:20px;height:20px;flex:none}   /* §7 law: icons fixed 20–22px */
+.btn:active{transform:scale(.97)}            /* press feedback, subtle */
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+@media(hover:hover){.btn-primary:hover{background:#0A63BE}}
+.btn-secondary{background:var(--secondary);color:var(--foreground)}
+@media(hover:hover){.btn-secondary:hover{background:#E8E8E4}}
+.btn-outline{background:var(--surface);border-color:var(--border-strong);color:var(--foreground)}
+@media(hover:hover){.btn-outline:hover{border-color:var(--foreground)}}
+.btn-lg{font-size:var(--text-lg);padding:14px 28px}        /* §3.1 lg */
+.btn-md{font-size:var(--text-base);padding:11px 22px}      /* §3.1 2md */
+.btn-sm{font-size:var(--text-sm);padding:9px 18px}         /* §3.1 2sm */
+
+/* ---------- Editorial section scaffold ---------- */
+main{padding-top:132px}
+section{padding:72px 0 8px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.section-num{font-size:var(--text-sm);font-weight:650;color:var(--primary)}
+.section-label{
+  font-size:var(--text-xs);font-weight:650;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted-foreground);
+}
+.section-rule{flex:1;height:1px;background:var(--border)}
+h2{font-size:var(--text-2xl);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.lede{font-size:var(--text-lg);line-height:1.6;color:var(--text-2);max-width:680px}
+p.body{color:var(--text-2);max-width:680px;margin-bottom:16px}
+p.body strong{color:var(--foreground);font-weight:650}
+
+/* ---------- Hero ---------- */
+.hero{padding:48px 0 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--secondary);border-radius:999px;
+  padding:7px 14px;font-size:var(--text-sm);font-weight:550;color:var(--text-2);
+  margin-bottom:28px;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex:none}
+h1{
+  font-size:clamp(38px,6.2vw,64px);line-height:1.08;font-weight:750;
+  letter-spacing:-.03em;max-width:820px;margin-bottom:24px;
+}
+h1 .thin{color:var(--muted-foreground);font-weight:650}
+.hero-sub{font-size:19px;line-height:1.6;color:var(--text-2);max-width:660px;margin-bottom:36px}
+.hero-sub strong{color:var(--foreground);font-weight:650}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:56px}
+.hero-link{
+  display:inline-flex;align-items:center;gap:6px;font-weight:600;
+  font-size:var(--text-base);color:var(--primary);padding:11px 6px;
+}
+@media(hover:hover){.hero-link:hover{text-decoration:underline;text-underline-offset:4px}}
+.hero-link svg{width:20px;height:20px}
+
+/* Proof strip: hairline-divided stats, tabular numbers (§0) */
+.proof{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.proof div{padding:24px 20px 24px 0}
+.proof div+div{border-inline-start:1px solid var(--border);padding-inline-start:20px}
+.proof .num{font-size:var(--text-2xl);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.proof .cap{font-size:var(--text-sm);color:var(--muted-foreground);margin-top:4px;line-height:1.4}
+@media(max-width:720px){
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div{padding:20px 16px 20px 0}
+  .proof div:nth-child(3){border-inline-start:none;padding-inline-start:0}
+  .proof div:nth-child(n+3){border-top:1px solid var(--border)}
+}
+
+/* ---------- Cards: portal §2 paint treatment ----------
+   In-flow cards are paint, never glass (tiering law): white
+   surface, hairline border, sculpted finish — top shine line +
+   raised soft shadow — radius 28 (§2.1 card radius), 12px grid
+   rhythm (§2.2), press scale .98 (§0 press-card). */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-3xl);
+  box-shadow:inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(20,20,20,.04),
+             0 12px 32px -16px rgba(20,20,20,.14);
+}
+.press{transition:transform var(--motion-fast) var(--ease-standard)}
+.press:active{transform:scale(.98)}
+
+/* Flagship */
+.flagship{padding:36px}
+@media(max-width:720px){.flagship{padding:24px 20px}}
+.flagship-top{display:flex;gap:20px;align-items:flex-start;margin-bottom:8px}
+.flagship-logo{
+  width:64px;height:64px;border-radius:var(--radius-lg);flex:none;
+  border:1px solid var(--border);background:var(--surface);padding:6px;
+}
+.flagship-logo img{width:100%;height:100%;object-fit:contain}
+.live-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(11,111,214,.10);color:var(--primary);   /* §1.2 chip: primary/15 family */
+  font-size:var(--text-xs);font-weight:700;border-radius:999px;padding:4px 10px;
+  vertical-align:middle;margin-inline-start:10px;
+}
+.live-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.flagship h3{font-size:var(--text-xl);line-height:1.3;font-weight:700;letter-spacing:-.015em}
+.flagship .links{margin-top:6px;font-size:var(--text-sm);color:var(--muted-foreground)}
+.flagship .links a{color:var(--primary);font-weight:600}
+@media(hover:hover){.flagship .links a:hover{text-decoration:underline;text-underline-offset:3px}}
+.cells{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;
+}
+@media(max-width:900px){.cells{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cells{grid-template-columns:1fr}}
+.cell{
+  background:var(--background);border:1px solid var(--border);
+  border-radius:var(--radius-xl);padding:20px;
+  box-shadow:inset 0 1px 0 #FFFFFF;
+}
+.cell h4{font-size:var(--text-lg);font-weight:650;margin-bottom:6px;letter-spacing:-.01em}
+.cell p{font-size:var(--text-sm);line-height:1.55;color:var(--text-2)}
+.stack-line{
+  margin-top:28px;padding-top:20px;border-top:1px solid var(--border);
+  font-size:var(--text-sm);color:var(--muted-foreground);line-height:1.7;
+}
+.stack-line b{color:var(--foreground);font-weight:650}
+
+/* ---------- Segmented control: portal §1.1, light roles ----------
+   Sliding active pill, inactive opacity .4 → hover .7, .25s
+   cubic-bezier(1,0,.4,1). Track is a paint well (in-flow), the
+   active pill is the raised white piece. */
+.segmented{
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--secondary);border-radius:999px;padding:4px;
+  max-width:560px;margin-bottom:28px;
+  box-shadow:inset 0 1px 3px rgba(20,20,20,.06);
+}
+.segmented .pill{
+  position:absolute;top:4px;bottom:4px;left:4px;
+  width:calc((100% - 8px)/4);border-radius:999px;background:var(--surface);
+  box-shadow:0 1px 4px rgba(20,20,20,.12), inset 0 1px 0 #FFFFFF;
+  transition:transform .25s cubic-bezier(1,0,.4,1);
+}
+.segmented button{
+  position:relative;z-index:1;border:none;background:none;cursor:pointer;
+  font-family:inherit;font-size:var(--text-sm);font-weight:600;color:var(--foreground);
+  padding:10px 4px;border-radius:999px;opacity:.45;white-space:nowrap;
+  transition:opacity var(--motion-fast) var(--ease-standard);
+}
+@media(hover:hover){.segmented button:hover{opacity:.75}}
+.segmented button[aria-selected="true"]{opacity:1}
+@media(max-width:560px){.segmented button{font-size:var(--text-xs);padding:10px 2px}}
+
+/* Project cards grid — 12px rhythm (§2.2) */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.projects{grid-template-columns:1fr}}
+.project{padding:28px;display:flex;flex-direction:column}
+.project[hidden]{display:none}
+.project .kind{
+  font-size:var(--text-xs);font-weight:650;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted-foreground);margin-bottom:12px;
+}
+.project h3{font-size:var(--text-xl);font-weight:700;letter-spacing:-.015em;margin-bottom:10px;line-height:1.3}
+.project p{color:var(--text-2);font-size:var(--text-base);line-height:1.6;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chip{ /* §1.2 pill chip: secondary bg, 13px, padding 12×8 */
+  background:var(--secondary);color:var(--text-2);
+  font-size:var(--text-xs);font-weight:600;border-radius:999px;padding:8px 12px;
+}
+
+/* Skills: grouped rows, hairline separated */
+.skill-row{
+  display:grid;grid-template-columns:220px 1fr;gap:12px 32px;
+  padding:20px 0;border-top:1px solid var(--border);align-items:start;
+}
+.skill-row:last-child{border-bottom:1px solid var(--border)}
+.skill-row h3{font-size:var(--text-lg);font-weight:650;letter-spacing:-.01em;padding-top:6px}
+@media(max-width:720px){.skill-row{grid-template-columns:1fr}}
+
+/* Experience / education rows */
+.entry{
+  display:grid;grid-template-columns:220px 1fr;gap:12px 32px;
+  padding:28px 0;border-top:1px solid var(--border);
+}
+.entry:last-child{border-bottom:1px solid var(--border)}
+.entry .when{font-size:var(--text-sm);color:var(--muted-foreground);font-weight:550;padding-top:4px;line-height:1.5}
+.entry h3{font-size:var(--text-lg);font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.entry .org{color:var(--primary);font-weight:600;font-size:var(--text-base);margin-bottom:10px}
+.entry p,.entry li{color:var(--text-2);line-height:1.6}
+.entry ul{padding-inline-start:20px;display:grid;gap:6px}
+@media(max-width:720px){.entry{grid-template-columns:1fr}}
+
+/* Services list */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.services{grid-template-columns:1fr}}
+.service{padding:24px 28px}
+.service h3{font-size:var(--text-lg);font-weight:650;margin-bottom:6px;letter-spacing:-.01em}
+.service p{color:var(--text-2);font-size:var(--text-sm);line-height:1.6}
+
+/* ---------- Contact: sheet panel + §7.3 list rows ----------
+   Panel takes the sheet shell values (radius 24 family, white
+   panel, hairline + shadow); rows follow §7.3: 44px thumb,
+   17/22/600 label, 13px sub, chevron. */
+.contact-panel{border-radius:var(--radius-xl);padding:36px}
+@media(max-width:720px){.contact-panel{padding:28px 20px}}
+.contact-panel h2{max-width:560px}
+.contact-rows{margin-top:28px;border-top:1px solid var(--border)}
+.contact-row{
+  display:flex;align-items:center;gap:12px;padding:14px 4px;
+  border-bottom:1px solid var(--border);
+  transition:background-color var(--motion-fast) var(--ease-standard);
+}
+@media(hover:hover){.contact-row:hover{background:var(--background)}}
+.contact-row .thumb{
+  width:44px;height:44px;flex:none;border-radius:var(--radius-sm);
+  background:var(--secondary);display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 0 #FFFFFF;
+}
+.contact-row .thumb svg{width:22px;height:22px;color:var(--foreground)}
+.contact-row .txt{flex:1;min-width:0}
+.contact-row .label{font-size:var(--text-lg);line-height:22px;font-weight:600;letter-spacing:-.01em}
+.contact-row .sub{font-size:var(--text-xs);color:var(--muted-foreground);line-height:18px;overflow-wrap:anywhere}
+.contact-row .chev{width:20px;height:20px;color:var(--muted-foreground);flex:none}
+.availability{
+  margin-top:24px;display:flex;gap:10px;align-items:flex-start;
+  font-size:var(--text-sm);color:var(--text-2);line-height:1.6;max-width:640px;
+}
+.availability .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex:none;margin-top:7px}
+
+footer{
+  margin-top:96px;border-top:1px solid var(--border);
+  padding:32px 0 120px;display:flex;flex-wrap:wrap;gap:12px 32px;
+  align-items:center;color:var(--muted-foreground);font-size:var(--text-sm);
+}
+footer .spacer{flex:1}
+footer a{font-weight:600;color:var(--text-2)}
+@media(hover:hover){footer a:hover{color:var(--foreground)}}
+
+/* ---------- Back-to-top: portal §6, glass ----------
+   52×52 circle, start edge, rich glass, 20px icon, .3s standard
+   enter/exit from opacity 0 / scale .8 / y 20. */
+.to-top{
+  position:fixed;z-index:40;left:var(--page-pad);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 16px);
+  width:52px;height:52px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:var(--foreground);
+  opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;
+  transition:opacity var(--motion-base) var(--ease-standard),
+             transform var(--motion-base) var(--ease-standard);
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px}
+.to-top:active{transform:scale(.94)}
+
+/* Reveal: transform/opacity only (§h zero-lag), enter easing */
+.reveal{opacity:0;transform:translateY(14px);
+  transition:opacity .5s var(--ease-enter),transform .5s var(--ease-enter)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .segmented .pill,.to-top{transition:none}
+}
+</style>
 </head>
 <body>
 
-<!-- ══════════ LOADER / START GATE ══════════ -->
-<div id="loader" role="dialog" aria-label="Start">
-  <div class="loader-inner">
-    <div class="loader-logo">OMAR<span>.EXE</span></div>
-    <div class="loader-track">
-      <span id="loaderChar" class="char-slot" data-char="side"></span>
-      <div class="loader-bar"><div id="loaderFill"></div></div>
-    </div>
-    <div class="loader-pct"><span id="loaderPct">0</span>%</div>
-    <button id="startBtn" class="px-btn big" hidden data-i18n="pressStart">▶ PRESS START</button>
-    <p class="loader-hint" id="loaderHint" data-i18n="loading">LOADING…</p>
-  </div>
-  <div class="grid-floor"></div>
+<!-- Floating glass header pill over the §1.5 gradient fade -->
+<div class="header-zone">
+  <header class="header-pill glass">
+    <a class="brand" href="#top">Omar Shehata <span class="ar">عمر شحاتة</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#panda-store">Panda Store</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#contact">Contact</a>
+  </header>
 </div>
 
-<!-- ══════════ HEADER ══════════ -->
-<header id="siteHeader">
-  <a class="logo" href="#top">OMAR<span>.SHEHATA</span><i>_</i></a>
-  <nav class="main-nav">
-    <a href="#work" data-i18n="navWork">Work</a>
-    <a href="#bots" data-i18n="navBots">Bots</a>
-    <a href="#skills" data-i18n="navSkills">Skills</a>
-    <a href="#services" data-i18n="navServices">Services</a>
-    <a href="cv.html" data-i18n="navCv">Résumé</a>
-  </nav>
-  <div class="header-actions">
-    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme"></button>
-    <button id="langBtn" class="icon-btn lang" aria-label="Language">ع</button>
-    <a class="px-btn small talk" href="#contact" data-i18n="letsTalk">Let's talk</a>
-    <button id="menuBtn" class="icon-btn burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<main class="wrap" id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="eyebrow"><span class="dot"></span>Tanta, Egypt · Hourly / part-time remote</p>
+    <h1>I build complete products — <span class="thin">and run them in production.</span></h1>
+    <p class="hero-sub">Full-stack web and Telegram developer. My flagship is <strong>Panda Store</strong>, a live e-commerce platform I built and operate solo: 13-language website, Telegram store bot, and Android app on one backend, with six payment methods and automated fulfilment.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary btn-lg" href="#panda-store">View the case study</a>
+      <a class="btn btn-outline btn-lg" href="Omar-Shehata-CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download CV
+      </a>
+      <a class="hero-link" href="https://github.com/OmarMosad" target="_blank" rel="noopener">github.com/OmarMosad
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </div>
+
+    <div class="proof tabular" aria-label="Proof points">
+      <div><p class="num">13</p><p class="cap">languages in production on one storefront</p></div>
+      <div><p class="num">6</p><p class="cap">payment methods, automated fulfilment &amp; refunds</p></div>
+      <div><p class="num">4</p><p class="cap">surfaces, one backend — web, bot, Mini App, Android</p></div>
+      <div><p class="num">1,560</p><p class="cap">GitHub contributions in the last year</p></div>
+    </div>
   </div>
-</header>
 
-<!-- mobile menu sheet -->
-<div id="menuSheet" class="sheet" hidden>
-  <div class="sheet-card">
-    <div class="sheet-grab"></div>
-    <a href="#work" data-i18n="navWork">Work</a>
-    <a href="#bots" data-i18n="navBots">Bots</a>
-    <a href="#skills" data-i18n="navSkills">Skills</a>
-    <a href="#services" data-i18n="navServices">Services</a>
-    <a href="cv.html" data-i18n="navCv">Résumé</a>
-    <a href="#contact" data-i18n="letsTalk">Let's talk</a>
-  </div>
-</div>
+  <!-- About -->
+  <section id="about" class="reveal">
+    <div class="section-head"><span class="section-num">01</span><span class="section-label">About</span><span class="section-rule"></span></div>
+    <h2>Not just code — the whole system.</h2>
+    <p class="body">I'm Omar Shehata, a full-stack developer from Tanta, Egypt. I don't just write code for products — I build the whole system and operate it: frontend, backend, database, payments, deployment, monitoring, and customer support tooling.</p>
+    <p class="body">Most of my experience comes from running real systems with real users and real money moving through them. That means I think about the parts that only appear in production: <strong>payment failures and automatic refunds, fraud and abuse prevention, security audits, backups,</strong> and what happens when a third-party provider goes down at midnight.</p>
+    <p class="body">My stack is Node.js and Python on the backend, PostgreSQL for data, JavaScript for web frontends, Flutter for Android, and deep Telegram Bot API / Mini App work. I also integrate crypto payments (USDT, TON) alongside local methods like Vodafone Cash. I'm currently studying Information Technology at EELU Tanta, and I'm available for <strong>hourly and part-time remote contract work</strong> — backend, full-stack, Telegram bots, and payment integrations.</p>
+  </section>
 
-<main id="top">
-
-  <!-- ══════════ HERO ══════════ -->
-  <section id="hero" class="hero">
-    <div class="hero-text">
-      <div class="badge" data-i18n="heroBadge">● Open to freelance — Web, Bots & Platforms</div>
-      <h1><span data-i18n="heroHi">Hi, I'm</span> Omar Shehata<span class="dot">.</span></h1>
-      <div class="rotator"><span data-i18n="heroBuild">I build</span> <b id="rotatorWord">Telegram bots</b><i class="caret"></i></div>
-      <p class="hero-sub" data-i18n="heroSub">Full-Stack Web & Telegram Developer from Tanta, Egypt — Web3, APIs & backends. I design, build and run live products end to end: stores, bots, Mini Apps and platforms people actually use.</p>
-      <div class="hero-cta">
-        <a class="px-btn" href="#work" data-i18n="heroWork">Explore my work</a>
-        <a class="px-btn ghost" href="cv.html" data-i18n="heroCv">View résumé</a>
-      </div>
-      <div class="stats">
-        <div><b>12+</b><span data-i18n="statBots">Telegram bots</span></div>
-        <div><b>8+</b><span data-i18n="statSites">Live sites & stores</span></div>
-        <div><b>6</b><span data-i18n="statPay">Payment rails integrated</span></div>
-      </div>
-      <div class="hero-meta">TANTA · EG — <span id="heroYear">2026</span></div>
-    </div>
-    <div class="hero-photo">
-      <div class="photo-card">
-        <div class="photo-frame">
-          <img src="assets/omar-photo.jpg" alt="Omar Shehata" fetchpriority="high">
-          <div class="photo-shade"></div>
-          <div class="photo-caption"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.2c2.9 0 5.6 2.3 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.4 2.7-4.7 5.6-4.7ZM6.2 10.4c1 .2 1.6 1.3 1.4 2.5-.2 1.2-1 2-2 1.9-1-.2-1.6-1.3-1.4-2.5.2-1.2 1-2 2-1.9Zm11.6 0c1-.2 1.8.7 2 1.9.2 1.2-.4 2.3-1.4 2.5-1 .2-1.8-.7-2-1.9-.2-1.2.4-2.3 1.4-2.5ZM9.3 5.6c1 .1 1.7 1.2 1.6 2.4-.1 1.2-.9 2.1-1.9 2-1-.1-1.7-1.2-1.6-2.4.1-1.2.9-2.1 1.9-2Zm5.4 0c1-.1 1.8.8 1.9 2 .1 1.2-.6 2.3-1.6 2.4-1 .1-1.8-.8-1.9-2-.1-1.2.6-2.3 1.6-2.4Z"/></svg><span>OMAR “PANDA” SHEHATA</span></div>
+  <!-- Flagship -->
+  <section id="panda-store" class="reveal">
+    <div class="section-head"><span class="section-num">02</span><span class="section-label">Flagship product</span><span class="section-rule"></span></div>
+    <article class="card flagship">
+      <div class="flagship-top">
+        <div class="flagship-logo"><img src="assets/panda-store-logo.png" alt="Panda Store logo" width="64" height="64"></div>
+        <div>
+          <h3>Panda Store — a complete e-commerce platform, built and operated solo</h3>
+          <p class="links"><span class="live-chip" style="margin-inline-start:0;margin-inline-end:10px"><span class="dot"></span>Live</span><a href="https://pandastore.app" target="_blank" rel="noopener">pandastore.app</a> · Telegram <a href="https://t.me/PandaStoreApp" target="_blank" rel="noopener">@PandaStoreApp</a> · Stars <a href="https://stars.pandastore.app" target="_blank" rel="noopener">stars.pandastore.app</a></p>
         </div>
-        <span class="float-chip chip-a">Panda Store 🐼</span>
-        <span class="float-chip chip-b">TON · Web3</span>
-        <span class="float-chip chip-c">&lt;/&gt;</span>
-        <span class="float-chip chip-d">{ API }</span>
-        <div class="badge-rotor" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><defs><path id="circPath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circPath">OMAR SHEHATA • PANDA • FULL-STACK DEV • </textPath></text></svg>
-          <span class="badge-paw"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.2c2.9 0 5.6 2.3 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.4 2.7-4.7 5.6-4.7ZM6.2 10.4c1 .2 1.6 1.3 1.4 2.5-.2 1.2-1 2-2 1.9-1-.2-1.6-1.3-1.4-2.5.2-1.2 1-2 2-1.9Zm11.6 0c1-.2 1.8.7 2 1.9.2 1.2-.4 2.3-1.4 2.5-1 .2-1.8-.7-2-1.9-.2-1.2.4-2.3 1.4-2.5ZM9.3 5.6c1 .1 1.7 1.2 1.6 2.4-.1 1.2-.9 2.1-1.9 2-1-.1-1.7-1.2-1.6-2.4.1-1.2.9-2.1 1.9-2Zm5.4 0c1-.1 1.8.8 1.9 2 .1 1.2-.6 2.3-1.6 2.4-1 .1-1.8-.8-1.9-2-.1-1.2.6-2.3 1.6-2.4Z"/></svg></span>
+      </div>
+      <p class="body" style="max-width:760px">Selling digital products to an international audience means solving everything at once: a storefront customers trust, ordering inside Telegram where the audience already is, payments from both crypto users and local Egyptian customers, instant delivery, supplier management, and support — in the customer's own language. Off-the-shelf tools don't cover that combination, so I built the platform myself.</p>
+
+      <div class="cells">
+        <div class="cell">
+          <h4>Three surfaces, one account</h4>
+          <p>13-language website with catalog, cart, wallet and referrals; Telegram store bot + Mini App; Flutter Android app in 15 languages. Same catalog, balance, and ordering flow everywhere.</p>
         </div>
-        <button class="coin" data-coin="0" aria-label="Hidden coin">✦</button>
+        <div class="cell">
+          <h4>Payments that settle themselves</h4>
+          <p>OxaPay, Binance Pay, USDT, TON, Vodafone Cash, and Telegram Stars — automated deposit matching, instant fulfilment, automatic refunds when delivery fails, and alerting on every failure path.</p>
+        </div>
+        <div class="cell">
+          <h4>Unified authentication</h4>
+          <p>Email OTP, Google Sign-In, and Telegram Login with approval inside Telegram — verified server-side against Telegram's JWKS. No phone number or code for the customer to fear.</p>
+        </div>
+        <div class="cell">
+          <h4>Supplier &amp; reseller systems</h4>
+          <p>Supplier onboarding, earnings accrual and payouts, plus a public Developer API with API keys so resellers integrate against the same catalog and balance system.</p>
+        </div>
+        <div class="cell">
+          <h4>Admin &amp; staff controls</h4>
+          <p>Full admin panel with staff roles, per-area capabilities and daily limits, order and deposit management, and audit tooling — built for daily operation, not demos.</p>
+        </div>
+        <div class="cell">
+          <h4>Production operations</h4>
+          <p>Linux VPS, PostgreSQL, Nginx, Cloudflare, PM2, automated backups and catalog/SEO regeneration. Security-audited against cache poisoning, IDOR, enumeration, and request smuggling — fixes verified live.</p>
+        </div>
       </div>
-      <span class="hero-char char-slot" data-char="front"></span>
+
+      <p class="stack-line"><b>Stack</b> &nbsp;Node.js · Python · PostgreSQL · JavaScript · Flutter · Telegram Bot API &amp; Mini Apps · TON Blockchain · REST APIs · Nginx · Cloudflare · Vercel</p>
+    </article>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="reveal">
+    <div class="section-head"><span class="section-num">03</span><span class="section-label">Other projects</span><span class="section-rule"></span></div>
+
+    <div class="segmented" role="tablist" aria-label="Filter projects" id="projectFilter">
+      <span class="pill" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" data-filter="all">All</button>
+      <button role="tab" aria-selected="false" data-filter="platform">Platforms</button>
+      <button role="tab" aria-selected="false" data-filter="bot">Bots &amp; AI</button>
+      <button role="tab" aria-selected="false" data-filter="client">Client work</button>
+    </div>
+
+    <div class="projects" id="projectGrid">
+      <article class="card project press" data-kind="bot">
+        <p class="kind">Telegram · AI support</p>
+        <h3>PandaCall — AI customer support</h3>
+        <p>A Telegram support bot whose AI assistant answers customers from live catalog data — prices, availability, and order status are read from the real system, never guessed. Money-related or uncertain cases escalate to a human automatically, with owner oversight and per-user controls.</p>
+        <div class="chips"><span class="chip">Telegram Bot API</span><span class="chip">LLM integration</span><span class="chip">Live catalog APIs</span></div>
+      </article>
+
+      <article class="card project press" data-kind="platform">
+        <p class="kind">Telegram · Rewards platform</p>
+        <h3>Panda Giveaway</h3>
+        <p>A giveaway and rewards platform with referral commissions, a store-membership verification gate, ad-reward integration, and manual-approval withdrawals with fraud controls.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Telegram Bot API</span></div>
+      </article>
+
+      <article class="card project press" data-kind="client">
+        <p class="kind">Freelance · Delivery</p>
+        <h3>Client Telegram bots &amp; web projects</h3>
+        <p>Freelance delivery of client Telegram bots and web systems — store bots, referral systems, and admin tooling — including security audits of existing client bots and written handover documentation.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Telegram Bot API</span></div>
+      </article>
+
+      <article class="card project press" data-kind="client">
+        <p class="kind">Android · Private client</p>
+        <h3>Business operations app</h3>
+        <p>A lightweight Android app for a packaging business: price quotes, customer balances, and real-time sync between devices, designed to stay fast on low-end phones.</p>
+        <div class="chips"><span class="chip">Flutter</span><span class="chip">Real-time sync</span></div>
+      </article>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-
-  <!-- ══════════ WORK ══════════ -->
-  <section id="work" class="section">
-    <div class="sec-head"><span class="sec-num">01</span><h2 data-i18n="workTitle">Selected work</h2><p data-i18n="workSub">Products people actually use — live, not demos.</p><button class="coin" data-coin="1" aria-label="Hidden coin">✦</button></div>
-    <div class="work-grid" id="workGrid"></div>
-  </section>
-
-  <!-- ══════════ BOTS ══════════ -->
-  <section id="bots" class="section alt">
-    <div class="sec-head"><span class="sec-num">02</span><h2 data-i18n="botsTitle">Telegram bots & Mini Apps</h2><p data-i18n="botsSub">Telegram is my playground — an ecosystem of bots running live for real users.</p><button class="coin" data-coin="2" aria-label="Hidden coin">✦</button></div>
-    <div class="bots-list" id="botsList"></div>
-  </section>
-
-  <!-- ══════════ SKILLS ══════════ -->
-  <section id="skills" class="section">
-    <div class="sec-head"><span class="sec-num">03</span><h2 data-i18n="skillsTitle">Toolbox</h2><p data-i18n="skillsSub">The exact skill set on my Upwork profile — plus the stack behind Panda Store.</p><button class="coin" data-coin="3" aria-label="Hidden coin">✦</button></div>
-    <div class="runner-track" aria-hidden="true"><img id="runnerChar" class="runner-char" src="assets/char-px-walk-1.png" alt=""><div class="runner-line"></div></div>
-    <div class="skills-wrap" id="skillsWrap"></div>
-  </section>
-
-  <!-- ══════════ SERVICES ══════════ -->
-  <section id="services" class="section alt">
-    <div class="sec-head"><span class="sec-num">04</span><h2 data-i18n="servTitle">What I can build for you</h2><p data-i18n="servSub">Designed, built and launched — end to end.</p><button class="coin" data-coin="4" aria-label="Hidden coin">✦</button></div>
-    <div class="serv-grid" id="servGrid"></div>
-    <div class="process">
-      <div><b>01</b><span data-i18n="step1">Discover — goals, users, scope, a clear plan</span></div>
-      <div><b>02</b><span data-i18n="step2">Design — clean UI that fits your brand</span></div>
-      <div><b>03</b><span data-i18n="step3">Build — fast, tested code on real servers</span></div>
-      <div><b>04</b><span data-i18n="step4">Launch — deploy, payments, support</span></div>
+  <!-- Skills -->
+  <section id="skills" class="reveal">
+    <div class="section-head"><span class="section-num">04</span><span class="section-label">Skills</span><span class="section-rule"></span></div>
+    <div>
+      <div class="skill-row"><h3>Backend</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">Authentication</span><span class="chip">Webhooks</span><span class="chip">Background jobs</span></div></div>
+      <div class="skill-row"><h3>Telegram</h3><div class="chips"><span class="chip">Bot API</span><span class="chip">Mini Apps</span><span class="chip">Telegram Stars</span><span class="chip">Broadcast systems</span><span class="chip">Support automation</span></div></div>
+      <div class="skill-row"><h3>Payments &amp; Web3</h3><div class="chips"><span class="chip">OxaPay</span><span class="chip">Binance Pay</span><span class="chip">USDT</span><span class="chip">TON Blockchain</span><span class="chip">Vodafone Cash</span><span class="chip">Fragment</span></div></div>
+      <div class="skill-row"><h3>Frontend &amp; mobile</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">Multilingual / RTL</span><span class="chip">SEO &amp; structured data</span><span class="chip">Flutter</span></div></div>
+      <div class="skill-row"><h3>Data &amp; DevOps</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">Linux VPS</span><span class="chip">Nginx</span><span class="chip">PM2</span><span class="chip">Cloudflare</span><span class="chip">Vercel</span><span class="chip">Git / GitHub</span></div></div>
     </div>
   </section>
 
-  <!-- ══════════ TERMINAL ══════════ -->
-  <section id="terminal" class="section">
-    <div class="sec-head"><span class="sec-num">05</span><h2 data-i18n="termTitle">Secret terminal</h2><p data-i18n="termSub">Developer? Type <code>help</code> and press Enter.</p></div>
-    <div class="terminal">
-      <div class="term-bar"><i></i><i></i><i></i><span>omar@shehata: ~</span></div>
-      <div class="term-body" id="termBody"></div>
-      <form class="term-input" id="termForm"><span>$</span><input id="termText" autocomplete="off" spellcheck="false" aria-label="Terminal input"></form>
+  <!-- What I can do -->
+  <section id="services" class="reveal">
+    <div class="section-head"><span class="section-num">05</span><span class="section-label">What I can do for your team</span><span class="section-rule"></span></div>
+    <div class="services">
+      <div class="card service press"><h3>Backend &amp; APIs</h3><p>Node.js/Python services, PostgreSQL data modeling, auth systems, webhooks, and third-party integrations that hold up in production.</p></div>
+      <div class="card service press"><h3>Telegram products</h3><p>Store bots, Mini Apps, payment flows, broadcast systems, and support automation — built by someone who runs them for paying customers daily.</p></div>
+      <div class="card service press"><h3>Payment integrations</h3><p>Crypto (USDT, TON), Telegram Stars, and local methods, with the failure handling most integrations skip: matching, refunds, alerting.</p></div>
+      <div class="card service press"><h3>Production hardening</h3><p>Security review of existing bots and backends (IDOR, enumeration, cache issues), backup and monitoring setup, full product builds from schema to deployed system.</p></div>
     </div>
   </section>
 
-  <!-- ══════════ CONTACT ══════════ -->
-  <section id="contact" class="section alt">
-    <div class="sec-head"><span class="sec-num">06</span><h2 data-i18n="contactTitle">Let's build something great</h2><p data-i18n="contactSub">Have a store, a bot or an idea? I usually reply fast.</p><button class="coin" data-coin="5" aria-label="Hidden coin">✦</button></div>
-    <div class="contact-grid">
-      <div class="contact-cards">
-        <a class="c-card tg" href="https://t.me/OmarPanda" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.4 2.8 10.5c-.95.35-.9 1.75.08 2.1l4.7 1.55 1.8 5.6c.23.7 1.17.9 1.85.37l2.45-2 4.65 3.44c.62.46 1.54.1 1.7-.64l2.95-13.9c.18-.88-.62-1.6-1.5-1.32ZM8.6 13.5l9.7-6.1c.22-.14.4.17.21.32l-8.2 7.4-.32 3.05L8.6 13.5Z"/></svg><b>Telegram</b><span>@OmarPanda</span></a>
-        <a class="c-card wa" href="https://wa.me/201099174529" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2Z"/></svg><b>WhatsApp</b><span>+20 109 917 4529</span></a>
-        <div class="socials" id="socialsRow"></div>
-        <p class="contact-meta">Tanta, Egypt · GMT+2</p>
+  <!-- Experience -->
+  <section id="experience" class="reveal">
+    <div class="section-head"><span class="section-num">06</span><span class="section-label">Experience</span><span class="section-rule"></span></div>
+    <div>
+      <div class="entry">
+        <p class="when">Live product<br>Solo-built &amp; operated</p>
+        <div>
+          <h3>Founder &amp; Solo Developer</h3>
+          <p class="org">Panda Store — pandastore.app</p>
+          <ul>
+            <li>Built a 13-language e-commerce website with catalog, cart, accounts, wallet/balance, orders, and referral commissions.</li>
+            <li>Telegram store bot and Flutter Android app (15 languages) on the same backend and account system.</li>
+            <li>Six payment methods with automated deposit matching, fulfilment, refunds, and owner alerting.</li>
+            <li>Supplier system, admin panel with staff roles and daily limits, public Developer API for resellers.</li>
+            <li>Own production operations and security hardening, verified against live attacks.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">Live product</p>
+        <div>
+          <h3>Developer — Support AI</h3>
+          <p class="org">PandaCall (@PandaCall_Bot)</p>
+          <p>Telegram support bot with an AI assistant answering from live catalog and order data, owner oversight, per-user controls, and human escalation for money-related cases.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">Live product</p>
+        <div>
+          <h3>Developer — Rewards Platform</h3>
+          <p class="org">Panda Giveaway</p>
+          <p>Telegram giveaway/rewards platform: referral commissions, store-membership verification gate, ad-reward integration, manual-approval withdrawals.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">Freelance</p>
+        <div>
+          <h3>Freelance Developer</h3>
+          <p class="org">Client Telegram bots &amp; web projects</p>
+          <p>Store bots, referral/wheel systems, and admin tooling for clients — including security audits of existing bots and handover documentation.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Education -->
+  <section id="education" class="reveal">
+    <div class="section-head"><span class="section-num">07</span><span class="section-label">Education &amp; training</span><span class="section-rule"></span></div>
+    <div>
+      <div class="entry">
+        <p class="when">Student, Group D</p>
+        <div>
+          <h3>EELU Tanta — Information Technology</h3>
+          <p>Coursework includes Computer Graphics, Embedded Systems, Advanced Computer Networks, Communication Technology, and Graduation Project 1.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">Jul–Aug 2026 · 144 hours</p>
+        <div>
+          <h3>ITI Tanta — Web Development using .NET</h3>
+          <p>Summer training completed; certificate received Nov 2026.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">Languages</p>
+        <div>
+          <h3>Arabic · English</h3>
+          <p>Arabic (native, Egyptian dialect) · English (working proficiency).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact: sheet panel + §7.3 rows -->
+  <section id="contact" class="reveal">
+    <div class="section-head"><span class="section-num">08</span><span class="section-label">Contact</span><span class="section-rule"></span></div>
+    <div class="card contact-panel">
+      <h2>Let's build something that runs in production.</h2>
+      <p class="lede">The fastest way to evaluate my work is to open <a href="https://pandastore.app" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">pandastore.app</a> and use the live product. For contract work or questions:</p>
+
+      <div class="contact-rows">
+        <a class="contact-row" href="mailto:nafesashehat@gmail.com">
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="txt"><span class="label">Email</span><br><span class="sub">nafesashehat@gmail.com</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="contact-row" href="https://t.me/OmarPanda" target="_blank" rel="noopener">
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3.5-4.5L20 19z"/><path d="M9 13l12-9"/></svg></span>
+          <span class="txt"><span class="label">Telegram</span><br><span class="sub">@OmarPanda — fastest reply</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="contact-row" href="https://wa.me/201099174529" target="_blank" rel="noopener">
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-16.6 4.2L3 21l4.9-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2-3 1.8C10.5 15.6 8.4 13.5 7.7 9c-.2-1.5.3-2.7 1.8-3l1 2.5z"/></svg></span>
+          <span class="txt"><span class="label">WhatsApp</span><br><span class="sub">wa.me/201099174529</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="contact-row" href="https://github.com/OmarMosad" target="_blank" rel="noopener">
+          <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-6-2.5"/><path d="M15 21v-3.5c0-.8.3-1.4.8-1.9C19 15.2 21 13 21 9.7c0-1.5-.5-2.7-1.4-3.7.2-.5.6-2-.1-4 0 0-1.2-.4-3.8 1.4a13 13 0 0 0-6.4 0C6.7 1.6 5.5 2 5.5 2c-.7 2-.3 3.5-.1 4C4.5 7 4 8.2 4 9.7c0 3.3 2 5.5 5.2 5.9-.5.5-.8 1.1-.8 1.9V21"/></svg></span>
+          <span class="txt"><span class="label">GitHub</span><br><span class="sub">github.com/OmarMosad · 1,560 contributions in the last year</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <p class="availability"><span class="dot"></span><span><strong style="color:var(--foreground)">Availability:</strong> hourly / part-time remote contract work, flexible schedule alongside my studies. Backend, full-stack, Telegram bots, and payment integrations.</span></p>
+      <p style="margin-top:28px"><a class="btn btn-primary btn-lg" href="Omar-Shehata-CV.pdf" download>Download CV (PDF)</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Omar Shehata · Tanta, Egypt</span>
+    <span class="spacer"></span>
+    <a href="https://pandastore.app" target="_blank" rel="noopener">Panda Store</a>
+    <a href="https://github.com/OmarMosad" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://t.me/OmarPanda" target="_blank" rel="noopener">Telegram</a>
+  </footer>
 </main>
 
-<!-- ══════════ FOOTER ══════════ -->
-<footer>
-  <div class="foot-name">OMAR SHEHATA</div>
-  <div class="foot-char"><span class="char-slot" data-char="front"></span><span class="bubble" data-i18n="footHi">Hi! 👋</span></div>
-  <p data-i18n="footTag">Building technology that ships — stores, bots and platforms.</p>
-  <div class="socials center" id="socialsFoot"></div>
-  <p class="copy">© <span id="footYear">2026</span> Omar Shehata · <span data-i18n="footMade">Designed & engineered by Omar Shehata</span></p>
-  <button id="toTop" class="px-btn small ghost" data-i18n="toTop">Back to top ↑</button>
-</footer>
+<!-- Back-to-top: portal §6 glass circle, start edge -->
+<button class="to-top glass" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
 
-<!-- ══════════ HUD ══════════ -->
-<button id="tourBtn" class="hud-btn tour" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5" fill="currentColor" stroke="none"/></svg> <span data-i18n="tourBtn">TOUR</span></button>
-<div id="coinHud" class="hud-coins" hidden><span class="coin-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.2L21 9.3l-5 4.2 1.7 6.5L12 16.6 6.3 20 8 13.5 3 9.3l6.6-1.1z"/></svg></span><b id="coinCount">0/6</b><button id="playBtn" class="px-btn small" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play</button><button id="coinReset" class="mini" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3L3 8"/><path d="M3 3v5h5"/></svg></button></div>
-<div id="achieve" class="achieve" hidden><b data-i18n="achTitle">🏆 ACHIEVEMENT UNLOCKED — Explorer</b><span data-i18n="achSub">You found every hidden coin. Respect! Now let's build something together.</span><button class="px-btn small" id="achPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play</button></div>
+<script>
+(function(){
+  "use strict";
 
-<!-- ══════════ DIALOGUE / TOUR ══════════ -->
-<div id="dialog" class="dialog" hidden>
-  <span class="dlg-char char-slot" data-char="front"></span>
-  <div class="dlg-box">
-    <div class="dlg-head"><b>OMAR.EXE</b><span id="dlgChapter"></span><span class="dlg-dots" id="dlgDots"></span></div>
-    <p id="dlgText"></p>
-    <div class="dlg-actions">
-      <button id="dlgBack" class="px-btn small ghost">◀ <span data-i18n="back">Back</span></button>
-      <button id="dlgSkip" class="px-btn small ghost" data-i18n="skip">Skip ⏭</button>
-      <button id="dlgNext" class="px-btn small">Next ▶</button>
-    </div>
-  </div>
-</div>
+  /* Segmented project filter (§1.1 sliding pill) */
+  var seg = document.getElementById('projectFilter');
+  var pill = seg.querySelector('.pill');
+  var tabs = Array.prototype.slice.call(seg.querySelectorAll('button'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#projectGrid .project'));
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      pill.style.transform = 'translateX(' + (i * 100) + '%)';
+      var f = tab.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.hidden = !(f === 'all' || card.getAttribute('data-kind') === f);
+      });
+    });
+  });
 
-<!-- ══════════ GAME ══════════ -->
-<div id="gameModal" class="game-modal" hidden>
-  <div class="game-card">
-    <div class="game-bar"><b>BUG RUNNER — OMAR EDITION</b><button id="gameClose" aria-label="Close">✕</button></div>
-    <canvas id="gameCanvas" width="640" height="300"></canvas>
-    <div class="game-foot">
-      <span id="gameScore">SCORE 0</span><span id="gameBest"></span>
-      <button id="gameStart" class="px-btn small">▶ START</button>
-    </div>
-    <p class="game-hint" data-i18n="gameHint">SPACE / ↑ / TAP to jump · dodge bugs · grab coins</p>
-  </div>
-</div>
+  /* Back-to-top visibility (§6 logic): hidden at top; shows after
+     scrolling down ≥24px accumulated past 100px; hides scrolling
+     up ≥24px; visible at the very bottom. */
+  var toTop = document.getElementById('toTop');
+  var lastY = window.scrollY, downAcc = 0, upAcc = 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    var delta = y - lastY;
+    lastY = y;
+    if (delta > 0){ downAcc += delta; upAcc = 0; }
+    else if (delta < 0){ upAcc -= delta; downAcc = 0; }
+    var atBottom = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 5);
+    if (y <= 10){ toTop.classList.remove('show'); }
+    else if (atBottom || (downAcc >= 24 && y > 100)){ toTop.classList.add('show'); }
+    else if (upAcc >= 24){ toTop.classList.remove('show'); }
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
 
-<div id="toast" class="toast" hidden></div>
-<div id="confetti"></div>
-
-<script src="script.js?v=20261206a"></script>
+  /* Reveal on scroll — transform/opacity only */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:.08 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
