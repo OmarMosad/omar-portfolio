@@ -53,16 +53,17 @@
   --page-pad:16px;               /* §2.2 page side padding */
 
   /* Liquid glass, light-theme values (see .glass below) */
-  --glass-tint:rgba(255,255,255,.45); /* finishing layer only, <50% budget;
-                                        white tint so glass reads luminous over
-                                        a light backdrop, never grey plastic */
+  --glass-tint:rgba(255,255,255,.28); /* finishing layer only, well under the
+                                        50% budget; low enough that content
+                                        reads through the glass (proof shot
+                                        over the flagship card), never plastic */
   --glass-shadow:
-    0 0 0 1px rgba(20,20,20,.08),                    /* darkened line outside rim */
-    inset 1.8px 3px 0 -2px rgba(255,255,255,.85),    /* specular crest, light side */
-    inset 2px 2px 0 -2px rgba(255,255,255,.65),
+    0 0 0 1px rgba(20,20,20,.14),                    /* darkened line outside rim */
+    inset 1.8px 3px 0 -2px rgba(255,255,255,.95),    /* specular crest, light side */
+    inset 2px 2px 0 -2px rgba(255,255,255,.75),
     inset -2px -2px 2px -2px rgba(255,255,255,.45),
-    inset -1.8px -3px 0 -2px rgba(20,20,20,.14),    /* shadow-side inner band */
-    inset -1px -1px 2px -1px rgba(20,20,20,.10),
+    inset -1.8px -3px 0 -2px rgba(20,20,20,.20),    /* shadow-side inner band */
+    inset -1px -1px 2px -1px rgba(20,20,20,.14),
     0 4px 24px rgba(20,20,20,.10);                   /* outer: black .10, blur 24, y 4 */
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -234,7 +235,7 @@ h1 .thin{color:var(--muted-foreground);font-weight:650}
 .flagship-logo img{width:100%;height:100%;object-fit:contain}
 .live-chip{
   display:inline-flex;align-items:center;gap:6px;
-  background:rgba(11,111,214,.10);color:var(--primary);   /* §1.2 chip: primary/15 family */
+  background:rgba(11,111,214,.07);color:#0A63BE;   /* §1.2 chip: primary tint + deepened text, 5.39:1 AA */
   font-size:var(--text-xs);font-weight:700;border-radius:999px;padding:4px 10px;
   vertical-align:middle;margin-inline-start:10px;
 }
@@ -262,9 +263,10 @@ h1 .thin{color:var(--muted-foreground);font-weight:650}
 .stack-line b{color:var(--foreground);font-weight:650}
 
 /* ---------- Segmented control: portal §1.1, light roles ----------
-   Sliding active pill, inactive opacity .4 → hover .7, .25s
-   cubic-bezier(1,0,.4,1). Track is a paint well (in-flow), the
-   active pill is the raised white piece. */
+   Sliding active pill, .25s cubic-bezier(1,0,.4,1). Inactive tabs
+   use --text-2 at full opacity (6.55:1 on the track, AA) instead
+   of the reference opacity fade, which fails contrast on light.
+   Track is a paint well (in-flow), active pill is raised white. */
 .segmented{
   position:relative;display:grid;grid-template-columns:repeat(4,1fr);
   background:var(--secondary);border-radius:999px;padding:4px;
@@ -279,12 +281,12 @@ h1 .thin{color:var(--muted-foreground);font-weight:650}
 }
 .segmented button{
   position:relative;z-index:1;border:none;background:none;cursor:pointer;
-  font-family:inherit;font-size:var(--text-sm);font-weight:600;color:var(--foreground);
-  padding:10px 4px;border-radius:999px;opacity:.45;white-space:nowrap;
-  transition:opacity var(--motion-fast) var(--ease-standard);
+  font-family:inherit;font-size:var(--text-sm);font-weight:600;color:var(--text-2);
+  padding:10px 4px;border-radius:999px;white-space:nowrap;
+  transition:color var(--motion-fast) var(--ease-standard);
 }
-@media(hover:hover){.segmented button:hover{opacity:.75}}
-.segmented button[aria-selected="true"]{opacity:1}
+@media(hover:hover){.segmented button:hover{color:var(--foreground)}}
+.segmented button[aria-selected="true"]{color:var(--foreground)}
 @media(max-width:560px){.segmented button{font-size:var(--text-xs);padding:10px 2px}}
 
 /* Project cards grid — 12px rhythm (§2.2) */
@@ -436,7 +438,7 @@ footer a{font-weight:600;color:var(--text-2)}
     <div class="proof tabular" aria-label="Proof points">
       <div><p class="num">13</p><p class="cap">languages in production on one storefront</p></div>
       <div><p class="num">6</p><p class="cap">payment methods, automated fulfilment &amp; refunds</p></div>
-      <div><p class="num">4</p><p class="cap">surfaces, one backend — web, bot, Mini App, Android</p></div>
+      <div><p class="num">3</p><p class="cap">surfaces, one backend — web, bot &amp; Mini App, Android app</p></div>
       <div><p class="num">1,560</p><p class="cap">GitHub contributions in the last year</p></div>
     </div>
   </div>
